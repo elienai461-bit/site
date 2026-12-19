@@ -34,13 +34,14 @@ DNS no Registro.br (modo avançado), sem mexer nos registros MX/TXT do e-mail:
 | A     | (em branco) | 185.199.111.153 |
 | CNAME | www  | elienai461-bit.github.io |
 
-## Formulário de contato
+## Formulários (contato e avaliação)
 
-Envia pelo FormSubmit (grátis, sem conta) para contato@contabilassessorianunes.com.br.
+Os dois enviam pelo FormSubmit (grátis, sem conta) para contato@contabilassessorianunes.com.br.
 O primeiro envio dispara um e-mail "Activate Form": é preciso clicar uma vez para ativar.
 Se o envio falhar, o site oferece o WhatsApp e o e-mail.
 
 ## Pendências de conteúdo
 
-- Número de registro do escritório no CRC-MG (aparece como "a informar" no Sobre e no rodapé).
-- Fotos reais do escritório e do contador (opcional, substituem o emblema no Sobre).
+- Fotos reais do escritório e do contador (opcional).
+- Avaliações autorizadas pelos clientes: publicar na seção Avaliações quando chegarem.
+- Perfil da Empresa no Google (grátis) para receber avaliações também no Google.

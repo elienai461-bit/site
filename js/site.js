@@ -124,10 +124,22 @@
     simular();
   }
 
-  /* formulário de contato: envia por e-mail (FormSubmit) ou abre o WhatsApp */
+  /* envio por e-mail pelo FormSubmit (grátis, sem conta) */
+  const enviarEmail = async campos => {
+    const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(Object.assign({ _template: 'table', _captcha: 'false' }, campos))
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'falha');
+  };
+  const avisador = el => (txt, tipo) => { el.textContent = txt; el.className = tipo || ''; };
+
+  /* formulário de contato: envia por e-mail ou abre o WhatsApp */
   const form = $('form');
   if (form) {
-    const status = $('f-status'), enviar = $('f-enviar');
+    const avisar = avisador($('f-status')), enviar = $('f-enviar');
     const dados = () => ({
       nome: $('f-nome').value.trim(),
       telefone: $('f-tel').value.trim(),
@@ -135,7 +147,6 @@
       assunto: $('f-assunto').value,
       mensagem: $('f-msg').value.trim()
     });
-    const avisar = (txt, tipo) => { status.textContent = txt; status.className = tipo || ''; };
     const valido = d => {
       if (!d.nome) { avisar('Informe o seu nome.', 'erro'); $('f-nome').focus(); return false; }
       if (!d.telefone && !d.email) { avisar('Informe um WhatsApp, telefone ou e-mail para a resposta.', 'erro'); $('f-tel').focus(); return false; }
@@ -154,26 +165,47 @@
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const d = dados();
-      if (!valido(d)) return;
-      if ($('f-mel').value) return;
+      if (!valido(d) || $('f-mel').value) return;
       enviar.disabled = true;
       avisar('Enviando…');
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            Nome: d.nome, Telefone: d.telefone, 'E-mail': d.email || '(não informado)', Assunto: d.assunto, Mensagem: d.mensagem || '(sem mensagem)',
-            _subject: 'Contato pelo site: ' + d.assunto + ' — ' + d.nome,
-            _replyto: d.email || undefined, _template: 'table', _captcha: 'false'
-          })
+        await enviarEmail({
+          Nome: d.nome, Telefone: d.telefone, 'E-mail': d.email || '(não informado)', Assunto: d.assunto, Mensagem: d.mensagem || '(sem mensagem)',
+          _subject: 'Contato pelo site: ' + d.assunto + ' — ' + d.nome, _replyto: d.email || undefined
         });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'falha');
         form.reset();
         avisar('Mensagem enviada. Respondemos em breve pelo contato que você deixou.', 'ok');
       } catch {
-        avisar('Não conseguimos enviar agora. Use o botão do WhatsApp ou escreva para ' + EMAIL + '.', 'erro');
+        avisar('Não conseguimos enviar agora. Use o WhatsApp ou escreva para ' + EMAIL + '.', 'erro');
+      } finally {
+        enviar.disabled = false;
+      }
+    });
+  }
+
+  /* avaliação dos clientes */
+  const aval = $('avaliacao');
+  if (aval) {
+    const avisar = avisador($('a-status')), enviar = $('a-enviar');
+    aval.addEventListener('submit', async e => {
+      e.preventDefault();
+      const nota = (aval.querySelector('input[name=nota]:checked') || {}).value;
+      const nome = $('a-nome').value.trim(), empresa = $('a-empresa').value.trim(), texto = $('a-texto').value.trim();
+      if (!nota) { avisar('Escolha uma nota de 1 a 5 estrelas.', 'erro'); $('a-n5').focus(); return; }
+      if (!nome) { avisar('Informe o seu nome.', 'erro'); $('a-nome').focus(); return; }
+      if ($('a-mel').value) return;
+      enviar.disabled = true;
+      avisar('Enviando…');
+      try {
+        await enviarEmail({
+          Nota: nota + ' de 5', Nome: nome, Empresa: empresa || '(não informada)', Comentário: texto || '(sem comentário)',
+          'Pode publicar no site': $('a-publicar').checked ? 'Sim' : 'Não',
+          _subject: 'Avaliação pelo site: ' + nota + ' estrelas — ' + nome
+        });
+        aval.reset();
+        avisar('Obrigado pela avaliação. Ela chegou ao escritório.', 'ok');
+      } catch {
+        avisar('Não conseguimos enviar agora. Se preferir, mande a sua avaliação pelo WhatsApp.', 'erro');
       } finally {
         enviar.disabled = false;
       }
