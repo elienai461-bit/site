@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cliente/
+
+Sitemap: https://contabilassessorianunes.com.br/sitemap.xml
