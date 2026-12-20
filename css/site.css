@@ -141,15 +141,15 @@ h3{font-size:clamp(22px,2vw,26px);line-height:1.2}
 @media (max-width:760px){.servicos{grid-template-columns:minmax(0,1fr)}}
 
 /* calendário do mês */
-.dias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
-.dias li{padding:28px 22px 8px 0}
-.dias li+li{padding-left:22px;border-left:1px solid var(--linha)}
+.dias{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.dias li{padding:28px 28px 8px 0}
+.dias li+li{padding-left:28px;border-left:1px solid var(--linha)}
 .dias .num{font:300 clamp(56px,5.6vw,84px)/.9 var(--serif);color:var(--acento);display:block;margin-bottom:18px;font-variant-numeric:lining-nums}
 .dias .num small{display:block;font:italic 400 17px/1 var(--serif);color:var(--suave);margin-bottom:8px}
 .dias h3{font-size:21px}
 .dias p{color:var(--suave);margin:0;font-size:15.5px}
 .nota{font-size:14px;color:var(--suave);margin-top:36px}
-@media (max-width:1000px){.dias{grid-template-columns:repeat(3,minmax(0,1fr))}.dias li:nth-child(4){border-left:0;padding-left:0}.dias li:nth-child(n+4){border-top:1px solid var(--linha)}}
+@media (max-width:1000px){.dias{grid-template-columns:repeat(2,minmax(0,1fr))}.dias li:nth-child(3){border-left:0;padding-left:0}.dias li:nth-child(n+3){border-top:1px solid var(--linha)}}
 @media (max-width:640px){.dias{grid-template-columns:minmax(0,1fr)}.dias li,.dias li+li{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:16px;padding:22px 0;border-left:0}.dias li+li{border-top:1px solid var(--linha)}.dias .num{grid-row:span 2;margin:0;font-size:56px}.dias .num small{font-size:14px}}
 
 /* regimes */
